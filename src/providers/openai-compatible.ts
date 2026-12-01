@@ -547,4 +547,3 @@ export class OpenAICompatibleStreamAdapter implements ProviderStreamAdapter<unkn
           );
   }
 }
-aggregateTermination
