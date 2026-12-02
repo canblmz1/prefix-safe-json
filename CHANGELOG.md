@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 See [RELEASE.md](RELEASE.md) for the quantitative bar (mutation score,
 coverage) a version bump requires.
 
+## [Unreleased]
+
+### Fixed
+
+- `prefix-safe-json/langchain`: `maxEventBytes` now applies to each SSE frame, as documented, instead of to each transport chunk. A response whose small frames arrived together in one chunk larger than the limit was refused, and the bytes after a frame boundary in a chunk went uncounted, so the next frame could exceed the limit by up to one chunk. Frames are now measured in UTF-8 bytes up to the blank line that ends them.
+
 ## [0.7.1] - 2026-11-28
 
 ### Changed
