@@ -172,9 +172,9 @@ This failure has been reproduced in several agent runtimes; see
 
 Three places to start:
 
-- [Add the Python package badges](https://github.com/canblmz1/prefix-safe-json/issues/146).
+- [Treat Mistral's `model_length` finish reason as a cutoff in the Python guard](https://github.com/canblmz1/prefix-safe-json/issues/181).
 - [Build a Python cutoff demo that runs without an API key](https://github.com/canblmz1/prefix-safe-json/issues/148).
-- [Document the next set of stream diagnostics](https://github.com/canblmz1/prefix-safe-json/issues/172).
+- [Add a changelog for the Python package](https://github.com/canblmz1/prefix-safe-json/issues/183).
 
 Comment on the issue to claim it. Browse the other
 [good first issues](https://github.com/canblmz1/prefix-safe-json/contribute)
