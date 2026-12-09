@@ -49,7 +49,7 @@ Each choice corresponds to one directory:
 | `openai-consumer` | OpenAI `7.34.0` | Chat Completions termination, identity and provider-honesty limit |
 | `anthropic-consumer` | Anthropic `0.123.0` | Final `message_stop`, truncation and late input |
 | `langchain-consumer` | LangChain OpenAI `1.5.8`, core `1.2.9` | Parsed candidates versus original provider evidence |
-| `langchain-create-agent` | LangChain `1.6.11`, OpenAI `0.4.0` | `createAgent` cutoff bug + `guardChatOpenAI()` fix |
+| `langchain-create-agent` | LangChain `1.6.11`, `@langchain/openai` `1.8.7` | `createAgent` cutoff bug + `guardChatOpenAI()` fix |
 | `openrouter-consumer` | OpenRouter Agent `0.11.0`, SDK `0.13.67` | Manual dispatch, whole-batch refusal and matched results in the next model request |
 | `tanstack-consumer` | TanStack AI `0.69.0`, OpenRouter `0.22.0`, SDK `0.13.20` | Raw native finish reasons, usage trailers and paired server-tool results |
 

@@ -7,12 +7,12 @@
 //   import { createAgent } from "langchain";
 //
 //   const guard = guardChatOpenAI();
-//   const llm = new ChatOpenAI({ model: "gpt-4o", streaming: true, configuration: guard.configuration });
-//   const agent = createAgent({ llm, tools: guard.guardTools([writeFile]) });
+//   const model = new ChatOpenAI({ model: "gpt-4o", streaming: true, configuration: guard.configuration });
+//   const agent = createAgent({ model, tools: guard.guardTools([writeFile]) });
 //
-// This example uses only Node built-ins + the local build in `dist/` (no API
-// key, no network access, no external LangChain install required beyond the
-// pinned dependencies in `package.json`).
+// This example uses only Node built-ins + the published `prefix-safe-json`
+// package (no API key, no network access, no repository build required beyond
+// the pinned dependencies in `package.json`).
 //
 // Run: npm install && node demo.mjs
 
@@ -21,7 +21,7 @@ import { createServer } from "node:http";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { guardChatOpenAI, LangChainGuardRefusal } from "prefix-safe-json/langchain";
+import { guardChatOpenAI } from "prefix-safe-json/langchain";
 import { ChatOpenAI } from "@langchain/openai";
 import { createAgent } from "langchain";
 import { DynamicStructuredTool } from "@langchain/core/tools";
