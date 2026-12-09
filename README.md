@@ -10,8 +10,9 @@
 When a model streams a tool call and the response hits its token limit or the
 stream drops, the arguments arrive incomplete. A JSON repair step, or a parse
 that happens to succeed, can still hand your code a value that looks usable.
-With real LangChain.js and LangGraph.js against a server that cut the stream,
-the agent wrote **866 of 2,120 bytes** of a file and replied "Done."
+With LangChain.js 1.6 (`createAgent`) and LangGraph.js against a server that
+cut the stream, the agent wrote **866 of 2,120 bytes** of a file and replied
+"Done."
 
 `prefix-safe-json` checks the original argument stream, the provider's
 completion signal and your schema before a tool runs. A call reaches your code
@@ -53,18 +54,20 @@ pip install prefix-safe-json-langchain  # Python 3.10+, LangChain / LangGraph
 
 ### LangChain.js / LangGraph.js
 
-Works with `ChatOpenAI` (Chat Completions and Responses, streaming or not) and
-`createReactAgent` / `ToolNode`:
+Works with `ChatOpenAI` (Chat Completions and Responses, streaming or not) in
+LangChain v1's `createAgent` and in LangGraph's `createReactAgent` / `ToolNode`:
 
 ```javascript
+import { createAgent } from "langchain";
 import { ChatOpenAI } from "@langchain/openai";
-import { createReactAgent } from "@langchain/langgraph/prebuilt";
 import { guardChatOpenAI } from "prefix-safe-json/langchain";
 
 const guard = guardChatOpenAI();
-const llm = new ChatOpenAI({ model: "gpt-4o", streaming: true, configuration: guard.configuration });
-const agent = createReactAgent({ llm, tools: guard.guardTools([writeFile]) });
+const model = new ChatOpenAI({ model: "gpt-4o", streaming: true, configuration: guard.configuration });
+const agent = createAgent({ model, tools: guard.guardTools([writeFile]) });
 ```
+
+With `createReactAgent`, pass the same model as `llm` and the same `tools`.
 
 Create one guard per agent run. Each tool's Zod, Standard Schema or JSON
 Schema is checked automatically. Try the cutoff offline with
