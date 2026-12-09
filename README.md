@@ -183,6 +183,7 @@ or see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.
 Thanks to everyone who has contributed:
 [@daocuong11](https://github.com/daocuong11),
 [@Daronely](https://github.com/Daronely),
+[@gihanhemachandra](https://github.com/gihanhemachandra),
 [@haseemajaz](https://github.com/haseemajaz),
 [@lb1192176991-lab](https://github.com/lb1192176991-lab),
 [@maoji-y](https://github.com/maoji-y),
