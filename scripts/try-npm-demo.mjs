@@ -22,10 +22,11 @@ const demos = {
   openrouter: { directory: "openrouter-consumer", packages: ["@openrouter/agent", "@openrouter/sdk", "zod"] },
   tanstack: { directory: "tanstack-consumer", packages: ["@tanstack/ai", "@tanstack/ai-openrouter", "@openrouter/sdk", "zod"] },
   langchain: { directory: "langchain-consumer", packages: ["@langchain/openai", "@langchain/core"] },
+  "langchain-create-agent": { directory: "langchain-create-agent", packages: ["langchain", "@langchain/openai", "@langchain/core", "zod"] },
 };
 const selected = process.argv[2] ?? "guarded";
 if (process.argv.length > 3 || !Object.hasOwn(demos, selected)) {
-  console.error("Usage: node scripts/try-npm-demo.mjs [guarded|typed|ai-sdk|anthropic|openai|openrouter|tanstack|langchain]");
+  console.error("Usage: node scripts/try-npm-demo.mjs [guarded|typed|ai-sdk|anthropic|openai|openrouter|tanstack|langchain|langchain-create-agent]");
   process.exit(1);
 }
 const demo = demos[selected];

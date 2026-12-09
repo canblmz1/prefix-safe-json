@@ -33,10 +33,11 @@ Run the SDK trials with PSJ `0.7.4` from the root of a current checkout.
 node scripts/try-npm-demo.mjs tanstack
 ```
 
-Replace `tanstack` with `ai-sdk`, `openai`, `anthropic`, `langchain` or
-`openrouter` to select another SDK. The launcher creates a separate temporary
-project, prints the installed versions and runs the checks. It leaves the
-project available for editing and rerunning. The archived
+Replace `tanstack` with `ai-sdk`, `openai`, `anthropic`, `langchain`,
+`langchain-create-agent`, `openrouter` or `tanstack` to select another SDK.
+The launcher creates a separate temporary project, prints the installed versions
+and runs the checks. It leaves the project available for editing and rerunning.
+The archived
 [six-SDK trial ZIP](https://github.com/canblmz1/prefix-safe-json/releases/download/v0.5.4/prefix-safe-json-0.5.4-trials.zip)
 retains PSJ `0.5.4` for reproducing that release.
 
@@ -48,6 +49,7 @@ Each choice corresponds to one directory:
 | `openai-consumer` | OpenAI `7.34.0` | Chat Completions termination, identity and provider-honesty limit |
 | `anthropic-consumer` | Anthropic `0.123.0` | Final `message_stop`, truncation and late input |
 | `langchain-consumer` | LangChain OpenAI `1.5.8`, core `1.2.9` | Parsed candidates versus original provider evidence |
+| `langchain-create-agent` | LangChain `1.6.11`, OpenAI `0.4.0` | `createAgent` cutoff bug + `guardChatOpenAI()` fix |
 | `openrouter-consumer` | OpenRouter Agent `0.11.0`, SDK `0.13.67` | Manual dispatch, whole-batch refusal and matched results in the next model request |
 | `tanstack-consumer` | TanStack AI `0.69.0`, OpenRouter `0.22.0`, SDK `0.13.20` | Raw native finish reasons, usage trailers and paired server-tool results |
 
