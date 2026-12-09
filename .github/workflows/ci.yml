@@ -694,3 +694,19 @@ jobs:
           # `pull-requests: write`, and this job only holds `contents: read`.
           # The failed check itself is already the visible signal.
           comment-summary-in-pr: never
+
+  markdown-links:
+    name: Markdown links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Offline mode only: relative links and anchors inside the checked
+      # files, so CI never depends on external sites being up.
+      - name: Check links in Markdown docs
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress README.md CONTRIBUTING.md python/README.md 'docs/**/*.md'
+          fail: true
