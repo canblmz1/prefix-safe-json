@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/prefix-safe-json.svg)](https://www.npmjs.com/package/prefix-safe-json)
 [![PyPI version](https://img.shields.io/pypi/v/prefix-safe-json-langchain.svg)](https://pypi.org/project/prefix-safe-json-langchain/)
 [![CI](https://github.com/canblmz1/prefix-safe-json/actions/workflows/ci.yml/badge.svg)](https://github.com/canblmz1/prefix-safe-json/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/canblmz1/prefix-safe-json/badge)](https://scorecard.dev/viewer/?uri=github.com/canblmz1/prefix-safe-json)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 **Don't run an LLM tool call whose arguments were cut off.**
