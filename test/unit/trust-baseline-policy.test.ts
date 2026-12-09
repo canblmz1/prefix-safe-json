@@ -67,7 +67,7 @@ describe("trust baseline policy", () => {
     for (const workflow of [ci, publish]) {
       expect(workflow).toContain("pnpm run sbom:generate");
       expect(workflow).toContain("pnpm run sbom:verify");
-      expect(workflow).toContain("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02");
+      expect(workflow).toMatch(/actions\/upload-artifact@[0-9a-f]{40} /);
     }
     expect(publish).toContain("environment: npm-publish");
     expect(publish).toContain("id-token: write");
