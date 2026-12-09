@@ -12,7 +12,7 @@
     "langchain": "1.6.11",
     "@langchain/openai": "1.8.7",
     "@langchain/core": "1.5.3",
-    "zod": "4.4.3",
+    "zod": "4.6.7",
     "prefix-safe-json": "0.7.4"
   }
 }
