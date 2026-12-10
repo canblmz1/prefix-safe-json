@@ -8,6 +8,10 @@ coverage) a version bump requires.
 
 ## [Unreleased]
 
+### Added
+
+- `prefix-safe-json/partial-json`: the `partial-json` API (`parse`, `parseJSON`, `Allow`, `PartialJSON`, `MalformedJSON`) on top of the strict parser, plus `parseWithStatus()` and the incremental `createPartialJsonParser()`. A property test compares it with `partial-json` on every prefix of generated JSON for several `Allow` masks. Unlike `partial-json`, it rejects malformed input and never rejects a valid prefix.
+
 ### Changed
 
 - The README's LangChain.js quick start now uses LangChain v1's `createAgent`. `guardChatOpenAI()` was checked with `langchain` 1.6.11 and `@langchain/openai` 1.8.7 against a server that cuts the stream, for Chat Completions and Responses: without the guard the agent wrote 866 of 2,120 bytes; with it the call was refused and nothing was written. `createReactAgent` works the same way. No code changes.

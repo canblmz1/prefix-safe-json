@@ -146,6 +146,45 @@ Anthropic, Gemini, OpenRouter and OpenAI-compatible endpoints are included; see
 [provider adapters](docs/GUIDE.md#provider-adapters) and the runnable
 [examples](examples/README.md).
 
+### Streaming UI: drop-in for `partial-json`
+
+If you render a streamed object while it arrives, `prefix-safe-json/partial-json`
+has the same API as [`partial-json`](https://www.npmjs.com/package/partial-json),
+so switching is one import:
+
+```ts
+import { parse, Allow } from "prefix-safe-json/partial-json"; // was: from "partial-json"
+
+parse('{"title": "Quarterly rep'); // { title: "Quarterly rep" }
+parse('{"title": "Quarterly rep', Allow.OBJ); // {}
+```
+
+It returns the same values as `partial-json` for every prefix of valid JSON
+(checked by a property test against `partial-json` itself), with these
+differences:
+
+- Input that can never become valid JSON throws `MalformedJSON`: a missing
+  colon, `[1 2]`, text after the root, duplicate keys, `NaN`. `partial-json`
+  returns a value for these.
+- A valid prefix never throws `MalformedJSON` (`partial-json` does for `12.`
+  and `-`), and a cut-off number returns its valid part (`[12.` gives `[12]`).
+- `parseWithStatus()` also tells you whether the root value is closed.
+
+`parse()` re-reads the whole buffer each time, like `partial-json`, and is
+slower than it. For streams, push each chunk instead; on a 3 KB object in
+24-character chunks this was about 1.4x faster than re-parsing with
+`partial-json` ([benchmark](test/bench/partial-json.bench.ts)):
+
+```ts
+import { createPartialJsonParser } from "prefix-safe-json/partial-json";
+
+const parser = createPartialJsonParser();
+for await (const chunk of stream) {
+  const result = parser.push(chunk); // undefined until there is a value
+  if (result) render(result.value, result.complete);
+}
+```
+
 ## Do you need it?
 
 | Your situation | What to do |
@@ -153,7 +192,7 @@ Anthropic, Gemini, OpenRouter and OpenAI-compatible endpoints are included; see
 | Your agent streams tool calls and runs tools with side effects | Add the guard and compare a harmless tool with and without it |
 | Your SDK already refuses the cutoff you care about | Test that native behavior first; this package may add nothing |
 | Your framework runs tools before you see the raw stream | Find a pre-execution hook first; checking afterwards cannot undo an effect |
-| You want partial JSON for a streaming UI | Use a partial-JSON parser; this package refuses incomplete values on purpose |
+| You want partial JSON for a streaming UI | Use [`prefix-safe-json/partial-json`](#streaming-ui-drop-in-for-partial-json); the execution guards still refuse incomplete values on purpose |
 
 It does not provide authorization, sandboxing, approval flows or
 prompt-injection defense. An `execute` decision only means the arguments were

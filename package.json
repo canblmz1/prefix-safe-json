@@ -14,6 +14,7 @@
     "function-calling",
     "vercel-ai-sdk",
     "json-parser",
+    "partial-json",
     "langchain",
     "langgraph",
     "openai",
@@ -63,6 +64,11 @@
       "types": "./dist/langchain.d.ts",
       "import": "./dist/langchain.js",
       "default": "./dist/langchain.js"
+    },
+    "./partial-json": {
+      "types": "./dist/partial-json.d.ts",
+      "import": "./dist/partial-json.js",
+      "default": "./dist/partial-json.js"
     }
   },
   "files": [

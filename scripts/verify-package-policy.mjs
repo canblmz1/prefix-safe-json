@@ -33,6 +33,11 @@ const EXPECTED_EXPORTS = {
     import: "./dist/langchain.js",
     default: "./dist/langchain.js",
   },
+  "./partial-json": {
+    types: "./dist/partial-json.d.ts",
+    import: "./dist/partial-json.js",
+    default: "./dist/partial-json.js",
+  },
 };
 const INSTALL_LIFECYCLE_SCRIPTS = ["preinstall", "install", "postinstall", "prepare"];
 const ALLOWED_ROOT_FILES = new Set([

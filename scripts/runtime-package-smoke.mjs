@@ -4,6 +4,7 @@ import * as ajvSubpath from "prefix-safe-json/ajv";
 import * as standardSchemaSubpath from "prefix-safe-json/standard-schema";
 import * as conformanceSubpath from "prefix-safe-json/conformance";
 import * as langchainSubpath from "prefix-safe-json/langchain";
+import * as partialJsonSubpath from "prefix-safe-json/partial-json";
 
 const {
   createParser,
@@ -20,6 +21,7 @@ const { createAjvValidator } = ajvSubpath;
 const { fromStandardSchema } = standardSchemaSubpath;
 const { runToolCallIntegrityFixture, runToolCallIntegritySuite } = conformanceSubpath;
 const { guardChatOpenAI, LangChainGuardRefusal } = langchainSubpath;
+const { parse: parsePartialJson, Allow } = partialJsonSubpath;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -41,6 +43,7 @@ for (const [name, value] of Object.entries({
   runToolCallIntegritySuite,
   guardChatOpenAI,
   LangChainGuardRefusal,
+  parsePartialJson,
 })) {
   assert(typeof value === "function", `missing public export ${name}`);
 }
@@ -51,6 +54,9 @@ const completeParse = completeParser.finish({ reason: "complete" });
 assert(completeParse.outcome === "valid", "complete JSON was not valid");
 assert(completeParse.executable === true, "complete JSON was not executable");
 assert(completeParse.stableValue?.unicode === "€", "unicode parser result differed");
+
+assert(JSON.stringify(parsePartialJson('{"items":[1,2,{"name":"wid')) === '{"items":[1,2,{"name":"wid"}]}', "partial-json parse result differed");
+assert(JSON.stringify(parsePartialJson('{"items":[1,2,{"name":"wid', Allow.ARR | Allow.OBJ)) === '{"items":[1,2,{}]}', "partial-json Allow flags were ignored");
 
 const truncatedParser = createParser();
 truncatedParser.push('{"message":"cut');
@@ -337,6 +343,7 @@ if (requireEsmSupported) {
   assert(typeof require("prefix-safe-json/standard-schema").fromStandardSchema === "function", "require(prefix-safe-json/standard-schema) failed");
   assert(typeof require("prefix-safe-json/conformance").runToolCallIntegritySuite === "function", "require(prefix-safe-json/conformance) failed");
   assert(typeof require("prefix-safe-json/langchain").guardChatOpenAI === "function", "require(prefix-safe-json/langchain) failed");
+  assert(typeof require("prefix-safe-json/partial-json").parse === "function", "require(prefix-safe-json/partial-json) failed");
   requireResult = "pass";
 }
 
