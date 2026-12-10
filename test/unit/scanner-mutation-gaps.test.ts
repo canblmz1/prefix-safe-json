@@ -14,7 +14,7 @@ describe("string escapes — each standard escape sequence produces its exact ch
   ];
 
   for (const [escape, expected] of cases) {
-    it(`"\\${escape.replace("\\", "")}" decodes to the correct character`, () => {
+    it(`"\\${escape.slice(1)}" decodes to the correct character`, () => {
       const p = createParser();
       p.push(`"${escape}"`);
       const r = p.finish({ reason: "complete" });
