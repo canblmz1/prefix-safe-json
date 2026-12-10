@@ -54,7 +54,11 @@ describe("trust baseline policy", () => {
   it("keeps dual-license metadata machine-readable without changing legal choice", () => {
     const manifest = JSON.parse(read("package.json"));
     expect(manifest.license).toBe("MIT OR Apache-2.0");
-    expect(read("LICENSE")).toContain("SPDX-License-Identifier: MIT OR Apache-2.0");
+    // LICENSE stays the unmodified MIT text so license detection recognizes it;
+    // the dual-license choice is stated in the README and the two license files.
+    expect(read("LICENSE")).toBe(read("LICENSE-MIT"));
+    expect(read("LICENSE-APACHE")).toContain("Apache License");
+    expect(read("README.md")).toContain("`MIT OR Apache-2.0`");
   });
 
   it("keeps production SBOM generation, verification, retention, and release attachment wired", () => {
