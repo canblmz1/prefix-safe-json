@@ -159,10 +159,12 @@ parse('{"title": "Quarterly rep'); // { title: "Quarterly rep" }
 parse('{"title": "Quarterly rep', Allow.OBJ); // {}
 ```
 
-It returns the same values as `partial-json` for every prefix of valid JSON
-(checked by a property test against `partial-json` itself), with these
-differences:
+A property test runs both libraries on every prefix of generated JSON
+(compact and indented) and expects the same values. The differences:
 
+- Valid JSON is never cut short. `partial-json` 0.1.7 drops everything after
+  an empty array written with a space: `[[ ],1]` gives `[[]]`
+  ([partial-json-parser-js#12](https://github.com/promplate/partial-json-parser-js/issues/12)).
 - Input that can never become valid JSON throws `MalformedJSON`: a missing
   colon, `[1 2]`, text after the root, duplicate keys, `NaN`. `partial-json`
   returns a value for these.

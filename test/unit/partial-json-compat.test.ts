@@ -205,6 +205,28 @@ describe("prefix-safe-json/partial-json", () => {
     expect(() => reference.parse("[1 2]")).not.toThrow();
   });
 
+  // Reported in promplate/partial-json-parser-js#12 and still present in
+  // partial-json 0.1.7: everything after an empty array written with a space
+  // is dropped, from complete and valid JSON, without an error.
+  it("keeps the members after an empty array written with whitespace", () => {
+    const documents = [
+      "[[ ],1]",
+      '{"a":[ ],"b":1}',
+      '[{"id":1,"arr":["hello"]},{"id":2,"arr":[ ],"more":"yaya"},{"id":3,"arr":["!"]}]',
+      '{"a":[\n  ],"b":{ },"c":[ 1 ]}',
+    ];
+    for (const text of documents) {
+      expect(parse(text), text).toEqual(JSON.parse(text));
+      expect(parseWithStatus(text).complete).toBe(true);
+    }
+    expect(reference.parse("[[ ],1]")).toEqual([[]]);
+  });
+
+  it("rejects the malformed number from the same report instead of truncating", () => {
+    expect(() => parse('{"v": [1.5, 2, .05, 7]}')).toThrow(MalformedJSON);
+    expect(reference.parse('{"v": [1.5, 2, .05, 7]}')).toEqual({ v: [1.5, 2] });
+  });
+
   it("reports the diagnostic code on MalformedJSON", () => {
     const error = run(() => parse('{"a": 1, "a": 2}'));
     expect(error.ok).toBe(false);
