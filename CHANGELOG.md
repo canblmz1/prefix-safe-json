@@ -6,15 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 See [RELEASE.md](RELEASE.md) for the quantitative bar (mutation score,
 coverage) a version bump requires.
 
-## [Unreleased]
+## [0.8.0] - 2026-12-10
 
 ### Added
 
-- `prefix-safe-json/partial-json`: the `partial-json` API (`parse`, `parseJSON`, `Allow`, `PartialJSON`, `MalformedJSON`) on top of the strict parser, plus `parseWithStatus()` and the incremental `createPartialJsonParser()`. A property test compares it with `partial-json` on every prefix of generated JSON for several `Allow` masks. Unlike `partial-json`, it rejects malformed input and never rejects a valid prefix.
+- `prefix-safe-json/partial-json`: the `partial-json` API (`parse`, `parseJSON`, `Allow`, `PartialJSON`, `MalformedJSON`) on top of the strict parser, plus `parseWithStatus()` and the incremental `createPartialJsonParser()`. A property test compares it with `partial-json` on every prefix of generated JSON for several `Allow` masks. Unlike `partial-json`, it rejects malformed input and never rejects a valid prefix. (#201)
 
 ### Changed
 
 - The README's LangChain.js quick start now uses LangChain v1's `createAgent`. `guardChatOpenAI()` was checked with `langchain` 1.6.11 and `@langchain/openai` 1.8.7 against a server that cuts the stream, for Chat Completions and Responses: without the guard the agent wrote 866 of 2,120 bytes; with it the call was refused and nothing was written. `createReactAgent` works the same way. No code changes.
+- The `psj-ai-sdk` and `psj-regression` companions accept `prefix-safe-json` 0.8 as a peer (`>=0.6.1 <0.9`), and `psj-regression doctor` accepts 0.8.x.
 
 ## [0.7.4] - 2026-12-05
 
