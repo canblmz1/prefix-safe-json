@@ -234,7 +234,8 @@ Thanks to everyone who has contributed:
 [@lb1192176991-lab](https://github.com/lb1192176991-lab),
 [@maoji-y](https://github.com/maoji-y),
 [@murtapiah1980-ops](https://github.com/murtapiah1980-ops),
-[@ningsiyuan1024](https://github.com/ningsiyuan1024) and
+[@ningsiyuan1024](https://github.com/ningsiyuan1024),
+[@suirindo](https://github.com/suirindo) and
 [@sundaysebasidian-byte](https://github.com/sundaysebasidian-byte).
 
 ## License
