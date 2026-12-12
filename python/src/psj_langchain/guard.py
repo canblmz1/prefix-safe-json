@@ -27,6 +27,7 @@ DEFAULT_ALLOWED_FINISH_REASONS: frozenset[str] = frozenset(
 TRUNCATION_FINISH_REASONS: frozenset[str] = frozenset(
     {
         "length",
+        "model_length",
         "max_tokens",
         "max_token",
         "max_output_tokens",

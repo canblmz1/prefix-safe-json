@@ -86,6 +86,10 @@ class TestFailClosedBlocking:
         ("metadata", "expected_fragment"),
         [
             ({"finish_reason": "length"}, "finish_reason='length'"),
+            (
+                {"finish_reason": "model_length"},
+                "output token limit reached (finish_reason='model_length')",
+            ),
             ({"stop_reason": "max_tokens"}, "stop_reason='max_tokens'"),
             (
                 {"stop_reason": "model_context_window_exceeded"},
