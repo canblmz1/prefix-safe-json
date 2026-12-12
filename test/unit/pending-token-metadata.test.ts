@@ -19,4 +19,23 @@ describe("pending token metadata", () => {
       expect(parser.snapshot().pending).toEqual([]);
     }
   });
+
+  it("distinguishes unfinished \\u escape in object key from value string", () => {
+    const parser = createParser();
+    parser.push('{"k\\u00');
+    expect(parser.snapshot().pending).toMatchObject([{ type: "unicode_escape", path: "", inKey: true }]);
+
+    parser.push('41": 1, "v": "\\u00');
+    expect(parser.snapshot().pending).toMatchObject([{ type: "unicode_escape", path: "/v" }]);
+    expect(parser.snapshot().pending[0]?.inKey).toBeUndefined();
+
+    parser.push('42"}');
+    const result = parser.finish({ reason: "complete" });
+    expect(result.stableValue).toEqual({ kA: 1, v: "B" });
+    expect(parser.snapshot().pending).toEqual([]);
+
+    const nested = createParser();
+    nested.push('{"outer":{"k\\u00');
+    expect(nested.snapshot().pending).toMatchObject([{ type: "unicode_escape", path: "/outer", inKey: true }]);
+  });
 });

@@ -1246,16 +1246,21 @@ class Parser implements IncrementalJsonParser {
     if (info.type !== "none") {
       const frame = this.grammar.current;
       const isString = info.type === "string" || info.type === ("object_key" as string);
-      const keyFrame = isString && frame?.containerType === "object" &&
+const isStringLike = isString || info.type === "unicode_escape" || info.type === "surrogate";
+      const keyFrame = isStringLike && frame?.containerType === "object" &&
         (frame.objectExpectation === "first_key_or_end" ||
           frame.objectExpectation === "key_after_comma") ? frame : undefined;
       // The grammar classifies display metadata; the scanner mode is unchanged.
-      pending.push({
+    const token = {
         type: isString ? (keyFrame ? "object_key" : "string") : info.type,
         path: keyFrame ? keyFrame.path : this.grammar.currentValuePath(),
         buffered: info.buffer,
         byteOffset: info.byteStart,
-      } as PendingToken);
+      } as PendingToken;
+      if (keyFrame) {
+        token.inKey = true;
+      }
+      pending.push(token);
     }
 
     return pending;
