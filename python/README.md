@@ -65,12 +65,18 @@ agent = create_react_agent(
 To customize allowed finish reasons:
 
 ```python
-from psj_langchain import DEFAULT_ALLOWED_FINISH_REASONS, make_post_model_hook
+from psj_langchain import (
+    DEFAULT_ALLOWED_FINISH_REASONS,
+    TRUNCATION_FINISH_REASONS,
+    make_post_model_hook,
+)
 
 hook = make_post_model_hook(
     allowed_finish_reasons=DEFAULT_ALLOWED_FINISH_REASONS | {"my_provider_done"}
 )
 ```
+
+`DEFAULT_ALLOWED_FINISH_REASONS` contains the finish reasons that positively confirm completion by default. `TRUNCATION_FINISH_REASONS` contains finish reasons that indicate truncated output, such as `"length"` and `"max_tokens"`. These truncation reasons are rejected even when custom allowed finish reasons are provided.
 
 ### 3. Custom agent loops (`guard_cut_off_tool_calls`)
 
@@ -82,6 +88,26 @@ ai_message = guard_cut_off_tool_calls(llm_with_tools.invoke(messages))
 #   ai_message.tool_calls == []
 #   ai_message.invalid_tool_calls == [InvalidToolCall(...)]
 ```
+
+For a lower-level completion check in a custom agent loop, use `inspect_completion`:
+
+```python
+from psj_langchain import inspect_completion
+
+is_complete, reason = inspect_completion(ai_message.response_metadata)
+
+if not is_complete:
+    print(f"Completion was not confirmed: {reason}")
+```
+
+`inspect_completion(response_metadata, *, allowed_finish_reasons=None)` returns a tuple of `(is_complete, reason)`:
+
+- `(True, None)` means completion was positively confirmed.
+- `(False, reason)` means completion was not confirmed, and `reason` explains why.
+
+If `response_metadata` is `None` or is not a mapping, completion is treated as unconfirmed and an explanatory reason is returned.
+
+By default, `DEFAULT_ALLOWED_FINISH_REASONS` determines which finish reasons confirm completion. You can customize the accepted reasons with `allowed_finish_reasons`. `TRUNCATION_FINISH_REASONS` identifies finish reasons that indicate truncated output; these are rejected even when custom allowed reasons are provided.
 
 ## Fail-closed completion policy
 
