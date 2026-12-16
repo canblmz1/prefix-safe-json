@@ -216,8 +216,11 @@ jobs:
       contents: read
     # Run 38559678919 (22 files / 4850 instrumented mutants) reached 91%
     # with ~5 minutes remaining when the old 60-minute cap canceled it.
-    # Allow runner variation while retaining the full scope and >85% bar.
-    timeout-minutes: 90
+    # Run 49771984484 (24 files / 5215 mutants, the 0.8.1 release) then hit
+    # the 90-minute cap at 83% with Stryker estimating ~18 minutes left.
+    # 180 minutes leaves room for the suite to keep growing and for slow
+    # runners while retaining the full scope and >85% bar.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

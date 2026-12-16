@@ -119,8 +119,10 @@ jobs:
     # no-coverage mutants across 10 mutated files, 88.11% score - above the
     # threshold, so the job exits 0). 60 minutes leaves real headroom for a
     # shared/slower CI runner without tuning the cap to the exact observed
-    # number.
-    timeout-minutes: 60
+    # number. The suite has grown since (24 mutated files, 5215 mutants):
+    # run 49148201095 hit this 60-minute cap on 2026-12-13, so it now
+    # matches the 180 minutes publish.yml allows for the same command.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

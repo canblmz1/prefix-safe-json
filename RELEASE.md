@@ -39,8 +39,8 @@ merge it to `main`.
 - Mutation testing (`stryker run`): `thresholds.break: 85.01` (Stryker's own
   semantics: `score < break` fails the job - 85.01 is the smallest value
   making that equivalent to a strict `>85%` requirement). The job permits
-  90 minutes: the 22-file run on 2026-10-14 was still making progress with
-  about five minutes remaining when the previous 60-minute cap canceled it.
+  180 minutes: the 22-file run on 2026-10-14 outran a 60-minute cap, and the
+  24-file run for 0.8.1 on 2026-12-16 outran the 90-minute cap that followed.
 - A release-grade fuzz soak: `test:fuzz` looped until wall-clock time
   reaches 10+ minutes, not a fixed iteration count.
 
