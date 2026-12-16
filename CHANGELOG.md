@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 See [RELEASE.md](RELEASE.md) for the quantitative bar (mutation score,
 coverage) a version bump requires.
 
+## [0.8.1] - 2026-12-16
+
+### Fixed
+
+- The pending-token snapshot now says whether an unfinished string is an object key or a value, and gives an unfinished key the enclosing object's path. Only the snapshot metadata changed; parsing and execution decisions are the same. Thanks @suirindo. (#205)
+
+### Changed
+
+- CI runs the Python LangChain guard's tests on Windows and macOS as well as Linux. Thanks @Eeeeye. (#211)
+- The README documents the completion inspection helpers (#212, thanks @avantikaab1507) and DIAGNOSTICS.md documents the coordinator ordering diagnostics (#207, thanks @Daronely). No code changes.
+
 ## [0.8.0] - 2026-12-10
 
 ### Added
