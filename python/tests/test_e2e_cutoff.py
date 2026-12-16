@@ -1,6 +1,7 @@
 """End-to-end tests against the real agent-faultbench cutoff server."""
 from __future__ import annotations
 
+import http.client
 import os
 import socket
 import subprocess
@@ -36,6 +37,17 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def _stop_server(proc: subprocess.Popen[str]) -> str:
+    if proc.poll() is None:
+        proc.terminate()
+    try:
+        output, _ = proc.communicate(timeout=5.0)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        output, _ = proc.communicate()
+    return output or ""
+
+
 @pytest.fixture(scope="session")
 def cutoff_server_url() -> Iterator[str]:
     server_path = _resolve_server_path()
@@ -51,29 +63,39 @@ def cutoff_server_url() -> Iterator[str]:
     )
     base_url = f"http://127.0.0.1:{port}"
     try:
+        # Probe the loopback fixture directly, regardless of system proxy settings.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         deadline = time.monotonic() + 10.0
-        ready = False
+        last_error: Exception | None = None
         while time.monotonic() < deadline:
             if proc.poll() is not None:
-                output = proc.stdout.read() if proc.stdout else ""
+                output = _stop_server(proc)
                 raise RuntimeError(f"cutoff server exited early ({proc.returncode}): {output}")
             try:
-                with urllib.request.urlopen(f"{base_url}/complete/v1/models", timeout=1.0) as resp:
+                with opener.open(f"{base_url}/complete/v1/models", timeout=1.0) as resp:
                     if resp.status == 200:
-                        ready = True
                         break
-            except Exception:
-                time.sleep(0.05)
-        if not ready:
-            raise TimeoutError(f"cutoff server on {base_url} did not become ready")
+                    last_error = RuntimeError(f"unexpected status {resp.status}")
+            except (OSError, http.client.HTTPException) as exc:
+                last_error = exc
+            time.sleep(0.05)
+        else:
+            output = _stop_server(proc)
+            raise TimeoutError(
+                f"cutoff server on {base_url} did not become ready. "
+                f"Server output: {output or '<empty>'}"
+            ) from last_error
         yield base_url
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5.0)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.wait(timeout=5.0)
+        if proc.poll() is None:
+            _stop_server(proc)
+
+
+@pytest.fixture(autouse=True)
+def _direct_model_requests(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The model clients make their own requests after the urllib probe succeeds.
+    existing = os.environ.get("no_proxy", os.environ.get("NO_PROXY", ""))
+    monkeypatch.setenv("no_proxy", f"{existing},127.0.0.1" if existing else "127.0.0.1")
 
 
 def _make_write_tool(workdir: Path, calls: list[dict]):

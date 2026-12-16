@@ -1,7 +1,7 @@
 # Copied from agent-cutoff-bench / agent-faultbench (suites/cutoff/server.py),
 # https://github.com/simin-yuan/agent-faultbench , licensed under the
 # Apache License 2.0 (see tests/fixtures/NOTICE). Copyright 2026 Simin Yuan.
-# Unmodified apart from this header.
+# Local change: bind the loopback server without a reverse DNS lookup.
 
 """Fake OpenAI-compatible model server that truncates a tool call.
 
@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import os
 import socket
+import socketserver
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -298,9 +299,16 @@ class Handler(BaseHTTPRequestHandler):
         return self._hard_close()
 
 
+class LoopbackServer(ThreadingHTTPServer):
+    def server_bind(self) -> None:
+        # HTTPServer calls getfqdn() before listen(), which can stall on macOS CI.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    srv = LoopbackServer(("127.0.0.1", port), Handler)
     print(f"bench server on 127.0.0.1:{port}", flush=True)
     srv.serve_forever()
 
