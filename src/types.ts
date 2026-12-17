@@ -103,6 +103,11 @@ export interface PendingToken {
   path: string;
   buffered: string;
   byteOffset: number;
+/**
+ * Present and `true` when the pending token is inside an object key
+ * (including a `unicode_escape` or `surrogate` inside an unfinished key).
+ */
+inKey?: true;
 }
 
 // --- Repair ---
